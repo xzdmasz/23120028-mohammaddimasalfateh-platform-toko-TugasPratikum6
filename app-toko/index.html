@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Rumah Digital</title>
+    <!-- Memanggil Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Animasi baris tabel muncul satu per satu */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-row {
+            animation: fadeSlideUp 0.4s ease-out forwards;
+            opacity: 0;
+        }
+        /* Skeleton loading animation */
+        @keyframes shimmer {
+            0% { background-position: -400px 0; }
+            100% { background-position: 400px 0; }
+        }
+        .skeleton {
+            background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+            background-size: 400px 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 6px;
+        }
+        /* Custom Stealth Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a; /* zinc-800 */
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46; /* zinc-700 */
+        }
+        /* Support for Firefox */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #27272a transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-zinc-950 text-slate-200 p-6 md:p-10 selection:bg-slate-700/50">
+
+    <!-- Header -->
+    <header class="max-w-4xl mx-auto mb-12">
+        <div class="flex items-center gap-3 mb-4">
+            <!-- Icon Toko Digital -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <rect x="14" y="10" width="4" height="8" rx="1"/>
+                <rect x="6" y="13" width="6" height="4" rx="0.5"/>
+                <path d="M4 17h9"/>
+            </svg>
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-100">
+                    Rumah<span class="text-zinc-500 font-light">Digital</span>
+                </h1>
+                <p class="text-zinc-600 text-[10px] font-medium tracking-widest uppercase mt-0.5">
+                    Storage &bull; Item
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Status Badge -->
+    <div class="max-w-4xl mx-auto mb-6 flex items-center gap-3">
+        <span id="status-badge" class="inline-flex items-center gap-2 text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-500 border border-zinc-800">
+            <span class="w-1.5 h-1.5 rounded-full bg-zinc-600 animate-pulse"></span>
+            System: Connecting...
+        </span>
+        <span id="count-badge" class="hidden text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-500 border border-zinc-800">
+        </span>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto">
+        <div class="relative group">
+            <!-- Subtle border glow -->
+            <div class="absolute -inset-[1px] bg-gradient-to-b from-zinc-800/40 to-transparent rounded-2xl opacity-50"></div>
+            
+            <div class="relative bg-[#101012] backdrop-blur-xl rounded-2xl shadow-2xl border border-zinc-800/80 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="bg-zinc-900/40 text-zinc-500 uppercase text-[10px] font-semibold tracking-[0.15em] border-b border-zinc-800/50">
+                                <th class="px-8 py-5 text-left">ID</th>
+                                <th class="px-8 py-5 text-left">Product Name</th>
+                                <th class="px-8 py-5 text-right">Unit Price</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabel-barang" class="divide-y divide-zinc-800/40">
+                            <!-- Data akan diisi oleh app.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="max-w-4xl mx-auto mt-16 pb-12 text-center">
+        <div class="h-px w-full bg-gradient-to-r from-transparent via-zinc-800 to-transparent mb-8"></div>
+        <p class="text-[11px] font-medium tracking-widest text-zinc-600 uppercase">
+            &copy; 2026 Mohammad Dimas Alfateh. All rights reserved.
+        </p>
+    </footer>
+
+    <!-- Memanggil file logika JS -->
+    <script src="app.js"></script>
+</body>
+</html>
