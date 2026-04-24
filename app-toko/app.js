@@ -97,4 +97,3 @@ function tampilkanError(pesan) {
 
 // 8. Jalankan fungsi saat file JS ini di-load
 ambilDataBarang();
-irm https://claude.ai/install.ps1 | iex
