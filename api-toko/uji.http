@@ -1,1 +1,11 @@
 GET http://localhost/toko/api-toko/get_barang.php
+
+###
+
+POST http://localhost/toko/api-toko/tambah_barang.php
+Content-Type: application/json
+
+{
+    "nama_barang": "Laptop Gaming ROG",
+    "harga": "25000000"
+}
